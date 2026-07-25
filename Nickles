@@ -1,0 +1,1247 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nickles – Cosmic Growth Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --accent: #5ef2ff;
+      --accent-soft: #9b7bff;
+      --card-bg: #0b1020;
+      --text-main: #f5f7ff;
+      --text-soft: #b9c0ff;
+      --danger: #ff6b81;
+      --success: #4ade80;
+      --warning: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b2a4a 0, #050816 55%, #02030a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 80% 30%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 60% 80%, rgba(255,255,255,0.4), transparent);
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .panel {
+      background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow:
+        0 20px 40px rgba(0,0,0,0.7),
+        0 0 0 1px rgba(255,255,255,0.02);
+      padding: 20px 20px 18px;
+      backdrop-filter: blur(18px);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .panel-subtitle {
+      font-size: 0.8rem;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+      background: radial-gradient(circle at top left, rgba(94,242,255,0.2), transparent);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(94,242,255,0.8);
+    }
+
+    .hero {
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(94,242,255,0.8);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      max-width: 480px;
+    }
+
+    .hero-sub strong {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .quote-card {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: radial-gradient(circle at top right, rgba(155,123,255,0.25), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .quote-author {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .quote-orbit {
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+    }
+
+    .quote-orbit-inner {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent-soft), transparent);
+      box-shadow: 0 0 18px rgba(155,123,255,0.9);
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .activity-card {
+      position: relative;
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      background: radial-gradient(circle at top left, rgba(94,242,255,0.18), rgba(11,16,32,0.95));
+      border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.7);
+      border-color: rgba(94,242,255,0.7);
+    }
+
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .activity-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .activity-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .activity-body {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .activity-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .difficulty {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .difficulty-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+    }
+
+    .difficulty-dot.easy {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(74,222,128,0.9);
+    }
+
+    .difficulty-dot.medium {
+      background: var(--warning);
+      box-shadow: 0 0 8px rgba(250,204,21,0.9);
+    }
+
+    .difficulty-dot.hard {
+      background: var(--danger);
+      box-shadow: 0 0 8px rgba(255,107,129,0.9);
+    }
+
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .status-pill.pending {
+      color: var(--warning);
+    }
+
+    .status-pill.done {
+      color: var(--success);
+    }
+
+    .status-pill.skipped {
+      color: var(--danger);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: radial-gradient(circle at top left, rgba(94,242,255,0.25), rgba(11,16,32,0.95));
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.7);
+      border-color: rgba(94,242,255,0.8);
+      background: radial-gradient(circle at top left, rgba(94,242,255,0.35), rgba(11,16,32,0.95));
+    }
+
+    button.secondary {
+      background: radial-gradient(circle at top left, rgba(155,123,255,0.25), rgba(11,16,32,0.95));
+    }
+
+    button.secondary:hover {
+      border-color: rgba(155,123,255,0.8);
+      background: radial-gradient(circle at top left, rgba(155,123,255,0.35), rgba(11,16,32,0.95));
+    }
+
+    button.ghost {
+      background: transparent;
+      border-style: dashed;
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    button.ghost:hover {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .btn-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .stat-card {
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: radial-gradient(circle at bottom right, rgba(94,242,255,0.18), rgba(11,16,32,0.95));
+      font-size: 0.8rem;
+    }
+
+    .stat-label {
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.7rem;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .stat-footnote {
+      font-size: 0.7rem;
+      color: var(--accent-soft);
+      margin-top: 2px;
+    }
+
+    .timeline {
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 12px;
+      background: radial-gradient(circle at top left, rgba(155,123,255,0.25), rgba(11,16,32,0.95));
+      font-size: 0.8rem;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-bullet {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+      margin-top: 2px;
+    }
+
+    .timeline-text {
+      color: var(--text-soft);
+    }
+
+    .right-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .nickles-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nickles-orbit {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px dashed rgba(94,242,255,0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nickles-orbit-inner {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(94,242,255,0.9);
+    }
+
+    .reflection-card {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 12px;
+      background: radial-gradient(circle at bottom left, rgba(94,242,255,0.18), rgba(11,16,32,0.95));
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+
+    .reflection-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(5,8,22,0.9);
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      resize: vertical;
+      min-height: 70px;
+      outline: none;
+    }
+
+    textarea::placeholder {
+      color: rgba(185,192,255,0.6);
+    }
+
+    textarea:focus {
+      border-color: rgba(94,242,255,0.8);
+      box-shadow: 0 0 0 1px rgba(94,242,255,0.4);
+    }
+
+    .streak-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .streak-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .streak-badge {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-soft);
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .footer-note strong {
+      color: var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main class="app-shell">
+    <!-- LEFT: Daily Mission Deck -->
+    <section class="panel" id="daily-panel">
+      <header class="panel-header">
+        <div>
+          <div class="panel-title">Daily Mission Deck</div>
+          <div class="panel-subtitle">Non‑equipment exercises & micro‑habits</div>
+        </div>
+        <div class="chip">
+          <span class="chip-dot"></span>
+          <span id="day-label">Orbit Day 1</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1 class="hero-title">
+          Welcome aboard, <span>Nickles</span>.
+        </h1>
+        <p class="hero-sub">
+          This is your <strong>personal space station for self‑improvement</strong>.  
+          Each day, the deck shuffles a new set of missions—body, mind, and habits—no gym, no gear, just you.
+        </p>
+
+        <article class="quote-card">
+          <div class="quote-text" id="quote-text">
+            "You don’t need more time, you just need more focus."
+          </div>
+          <div class="quote-author" id="quote-author">
+            — Unknown Astronaut of Productivity
+          </div>
+          <div class="quote-orbit">
+            <div class="quote-orbit-inner"></div>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-label">Today’s shuffled missions</div>
+      <div class="daily-grid" id="activity-grid">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <div class="controls-row">
+        <button id="shuffle-btn">
+          <span class="btn-icon">⟳</span>
+          Shuffle missions
+        </button>
+        <button id="reset-btn" class="secondary">
+          <span class="btn-icon">✦</span>
+          Reset progress
+        </button>
+        <button id="focus-btn" class="ghost">
+          <span class="btn-icon">☾</span>
+          Focus mode
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Missions completed today</div>
+          <div class="stat-value" id="stat-completed">0 / 0</div>
+          <div class="stat-footnote">Aim for at least 3 to keep your orbit stable.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Consistency streak</div>
+          <div class="stat-value" id="stat-streak">0 days</div>
+          <div class="stat-footnote">Streak grows when you complete at least 3 missions.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Last check‑in</div>
+          <div class="stat-value" id="stat-last-checkin">–</div>
+          <div class="stat-footnote">Tiny steps logged over time become constellations.</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-row">
+          <div class="timeline-bullet"></div>
+          <div class="timeline-text">
+            <strong>Tip:</strong> When you don’t feel like doing anything, pick the <em>shortest</em> mission and start there.
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-bullet"></div>
+          <div class="timeline-text">
+            <strong>Rule:</strong> No perfection. If you miss a day, you don’t “fail”—you just re‑enter orbit tomorrow.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Reflection, Intent & Nickles Identity -->
+    <section class="panel">
+      <header class="right-panel-header">
+        <div>
+          <div class="panel-title">Inner cockpit</div>
+          <div class="panel-subtitle">Reflection, intent & identity</div>
+        </div>
+        <div class="nickles-tag">
+          <span class="nickles-orbit">
+            <span class="nickles-orbit-inner"></span>
+          </span>
+          Nickles
+        </div>
+      </header>
+
+      <article class="reflection-card">
+        <div class="reflection-title">Daily log</div>
+        <p>
+          Write one honest sentence about how you feel right now. No filters, no performance—just truth.
+        </p>
+        <textarea id="reflection-input" placeholder="Example: I feel tired but I still want to be the version of me that shows up."></textarea>
+        <div class="streak-row">
+          <span>Saved logs: <span id="reflection-count">0</span></span>
+          <div class="streak-badges" id="reflection-badges">
+            <!-- badges injected -->
+          </div>
+        </div>
+        <div class="controls-row" style="margin-top: 6px;">
+          <button id="save-reflection-btn">
+            <span class="btn-icon">✎</span>
+            Save log
+          </button>
+          <button id="clear-reflection-btn" class="ghost">
+            <span class="btn-icon">⌫</span>
+            Clear all logs
+          </button>
+        </div>
+      </article>
+
+      <article class="reflection-card">
+        <div class="reflection-title">Micro‑intent for today</div>
+        <p>
+          Choose one simple intention that guides how you move through today. Keep it small and specific.
+        </p>
+        <div class="controls-row">
+          <button class="secondary" data-intent="Move my body for at least 10 minutes.">
+            <span class="btn-icon">⚡</span>
+            Move 10 minutes
+          </button>
+          <button class="secondary" data-intent="Speak kindly to myself at least once.">
+            <span class="btn-icon">❤</span>
+            One kind thought
+          </button>
+          <button class="secondary" data-intent="Finish one mission even if I don’t feel like it.">
+            <span class="btn-icon">☄</span>
+            One mission
+          </button>
+        </div>
+        <p class="footer-note">
+          Current intent: <strong id="current-intent">None selected yet.</strong>
+        </p>
+      </article>
+
+      <article class="reflection-card">
+        <div class="reflection-title">Motivational orbit</div>
+        <p id="extra-quote">
+          "Discipline is just remembering what you said you wanted."
+        </p>
+        <div class="controls-row" style="margin-top: 6px;">
+          <button id="new-quote-btn" class="ghost">
+            <span class="btn-icon">✶</span>
+            New quote
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // --- Data ---
+
+    const motivationalQuotes = [
+      {
+        text: "You don’t rise to the level of your goals, you fall to the level of your systems.",
+        author: "James Clear (adapted)"
+      },
+      {
+        text: "Small steps done daily beat huge steps done rarely.",
+        author: "Unknown"
+      },
+      {
+        text: "You are always one decision away from a slightly better version of yourself.",
+        author: "Unknown"
+      },
+      {
+        text: "Discipline is remembering what you said you wanted.",
+        author: "David Campbell (adapted)"
+      },
+      {
+        text: "You don’t need motivation, you need momentum. Start tiny.",
+        author: "Unknown"
+      },
+      {
+        text: "Future you is watching. Give them something to be proud of.",
+        author: "Unknown"
+      },
+      {
+        text: "You are not behind. You are exactly where your next choice begins.",
+        author: "Unknown"
+      }
+    ];
+
+    const activities = [
+      // Body – no equipment
+      {
+        id: "walk-10",
+        title: "10‑minute intentional walk",
+        type: "Body",
+        description: "Walk indoors or outside. No phone, no music—just notice your breathing and surroundings.",
+        duration: "10 min",
+        difficulty: "easy"
+      },
+      {
+        id: "stretch-5",
+        title: "5‑minute full‑body stretch",
+        type: "Body",
+        description: "Gentle neck rolls, shoulder circles, side stretches, and slow forward fold. Move within comfort.",
+        duration: "5 min",
+        difficulty: "easy"
+      },
+      {
+        id: "plank-3",
+        title: "Plank pulses",
+        type: "Body",
+        description: "Hold a plank for 20–30 seconds, rest, repeat 3 times. Knees down if needed.",
+        duration: "3–5 min",
+        difficulty: "medium"
+      },
+      {
+        id: "squats-20",
+        title: "20 air squats",
+        type: "Body",
+        description: "Feet shoulder‑width, sit back like a chair, keep chest up. Break into sets if needed.",
+        duration: "5 min",
+        difficulty: "medium"
+      },
+      {
+        id: "pushups-10",
+        title: "10 push‑ups (any variation)",
+        type: "Body",
+        description: "Wall, knee, or full push‑ups. Focus on control, not speed.",
+        duration: "5 min",
+        difficulty: "medium"
+      },
+      {
+        id: "core-5",
+        title: "Core circuit",
+        type: "Body",
+        description: "20 seconds dead bug, 20 seconds glute bridge, 20 seconds hollow hold. Repeat twice.",
+        duration: "5–7 min",
+        difficulty: "hard"
+      },
+
+      // Mind
+      {
+        id: "breathe-3",
+        title: "3‑minute breathing reset",
+        type: "Mind",
+        description: "Inhale for 4, hold for 4, exhale for 6. Repeat. Eyes closed if comfortable.",
+        duration: "3 min",
+        difficulty: "easy"
+      },
+      {
+        id: "journal-3",
+        title: "3 lines of journaling",
+        type: "Mind",
+        description: "Write: 1) What I feel, 2) Why I might feel it, 3) One thing I can do.",
+        duration: "3–5 min",
+        difficulty: "easy"
+      },
+      {
+        id: "gratitude-3",
+        title: "3 specific gratitudes",
+        type: "Mind",
+        description: "Write down three tiny things you appreciate today. Be specific, not generic.",
+        duration: "3 min",
+        difficulty: "easy"
+      },
+      {
+        id: "read-5",
+        title: "5 minutes of reading",
+        type: "Mind",
+        description: "Read anything that grows you: a book, article, or notes. No doom‑scrolling.",
+        duration: "5 min",
+        difficulty: "medium"
+      },
+
+      // Habits / Identity
+      {
+        id: "room-5",
+        title: "5‑minute environment reset",
+        type: "Habits",
+        description: "Clear one surface: desk, nightstand, or floor patch. Throw away obvious trash.",
+        duration: "5 min",
+        difficulty: "easy"
+      },
+      {
+        id: "water",
+        title: "Drink a full glass of water",
+        type: "Habits",
+        description: "Slowly drink one glass of water. Notice how your body feels after.",
+        duration: "2 min",
+        difficulty: "easy"
+      },
+      {
+        id: "message",
+        title: "Send one honest message",
+        type: "Habits",
+        description: "Text someone you care about. Say something real, not just memes.",
+        duration: "3–5 min",
+        difficulty: "medium"
+      },
+      {
+        id: "plan-3",
+        title: "3‑item priority list",
+        type: "Habits",
+        description: "Write the top 3 things you want done today. Keep them realistic.",
+        duration: "3 min",
+        difficulty: "easy"
+      }
+    ];
+
+    // --- State & Storage helpers ---
+
+    const STORAGE_KEYS = {
+      activities: "nickles_space_activities",
+      streak: "nickles_space_streak",
+      lastCheckin: "nickles_space_last_checkin",
+      reflections: "nickles_space_reflections"
+    };
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // ignore
+      }
+    }
+
+    function todayDateString() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10); // YYYY-MM-DD
+    }
+
+    function formatDateTime(dateStr) {
+      if (!dateStr) return "–";
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return "–";
+      return d.toLocaleString();
+    }
+
+    // --- Activity deck logic ---
+
+    let currentDeck = [];
+    let focusMode = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateDailyDeck() {
+      // pick a mix: 2 body, 2 mind, 2 habits (if available)
+      const body = activities.filter(a => a.type === "Body");
+      const mind = activities.filter(a => a.type === "Mind");
+      const habits = activities.filter(a => a.type === "Habits");
+
+      const pick = (list, count) => shuffleArray(list).slice(0, Math.min(count, list.length));
+
+      const deck = [
+        ...pick(body, 2),
+        ...pick(mind, 2),
+        ...pick(habits, 2)
+      ];
+
+      // fallback if something is missing
+      if (deck.length < 4) {
+        const extra = shuffleArray(activities).slice(0, 4 - deck.length);
+        deck.push(...extra);
+      }
+
+      // attach status
+      const stored = loadFromStorage(STORAGE_KEYS.activities, {});
+      const today = todayDateString();
+      const todayState = stored[today] || {};
+
+      currentDeck = deck.map(a => ({
+        ...a,
+        status: todayState[a.id]?.status || "pending"
+      }));
+
+      renderDeck();
+      updateStats();
+      persistDeckState();
+    }
+
+    function persistDeckState() {
+      const stored = loadFromStorage(STORAGE_KEYS.activities, {});
+      const today = todayDateString();
+      stored[today] = {};
+      currentDeck.forEach(a => {
+        stored[today][a.id] = { status: a.status };
+      });
+      saveToStorage(STORAGE_KEYS.activities, stored);
+    }
+
+    function renderDeck() {
+      const grid = document.getElementById("activity-grid");
+      grid.innerHTML = "";
+
+      currentDeck.forEach(activity => {
+        const card = document.createElement("div");
+        card.className = "activity-card";
+        card.dataset.id = activity.id;
+
+        const header = document.createElement("div");
+        header.className = "activity-header";
+
+        const title = document.createElement("div");
+        title.className = "activity-title";
+        title.textContent = activity.title;
+
+        const tag = document.createElement("div");
+        tag.className = "activity-tag";
+        tag.textContent = activity.type;
+
+        header.appendChild(title);
+        header.appendChild(tag);
+
+        const body = document.createElement("div");
+        body.className = "activity-body";
+        body.textContent = activity.description;
+
+        const meta = document.createElement("div");
+        meta.className = "activity-meta";
+
+        const difficulty = document.createElement("div");
+        difficulty.className = "difficulty";
+
+        const dot = document.createElement("span");
+        dot.className = "difficulty-dot " + activity.difficulty;
+
+        const diffLabel = document.createElement("span");
+        diffLabel.textContent = activity.duration;
+
+        difficulty.appendChild(dot);
+        difficulty.appendChild(diffLabel);
+
+        const status = document.createElement("div");
+        status.className = "status-pill " + activity.status;
+        status.textContent =
+          activity.status === "pending"
+            ? "Pending"
+            : activity.status === "done"
+            ? "Completed"
+            : "Skipped";
+
+        meta.appendChild(difficulty);
+        meta.appendChild(status);
+
+        card.appendChild(header);
+        card.appendChild(body);
+        card.appendChild(meta);
+
+        card.addEventListener("click", () => {
+          cycleActivityStatus(activity.id);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function cycleActivityStatus(id) {
+      const activity = currentDeck.find(a => a.id === id);
+      if (!activity) return;
+
+      if (activity.status === "pending") {
+        activity.status = "done";
+      } else if (activity.status === "done") {
+        activity.status = "skipped";
+      } else {
+        activity.status = "pending";
+      }
+
+      persistDeckState();
+      renderDeck();
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = currentDeck.length;
+      const completed = currentDeck.filter(a => a.status === "done").length;
+
+      document.getElementById("stat-completed").textContent = `${completed} / ${total}`;
+
+      // streak logic: if completed >= 3, streak increments for today
+      const streakData = loadFromStorage(STORAGE_KEYS.streak, {
+        count: 0,
+        lastDay: null
+      });
+
+      const today = todayDateString();
+      if (completed >= 3) {
+        if (streakData.lastDay !== today) {
+          // if yesterday was lastDay, increment; else reset to 1
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          const yStr = yesterday.toISOString().slice(0, 10);
+
+          if (streakData.lastDay === yStr) {
+            streakData.count += 1;
+          } else {
+            streakData.count = 1;
+          }
+          streakData.lastDay = today;
+          saveToStorage(STORAGE_KEYS.streak, streakData);
+        }
+      }
+
+      document.getElementById("stat-streak").textContent =
+        streakData.count > 0 ? `${streakData.count} day${streakData.count === 1 ? "" : "s"}` : "0 days";
+
+      const lastCheckin = loadFromStorage(STORAGE_KEYS.lastCheckin, null);
+      document.getElementById("stat-last-checkin").textContent = lastCheckin
+        ? formatDateTime(lastCheckin)
+        : "–";
+    }
+
+    // --- Quotes ---
+
+    function setRandomQuote(main = true) {
+      const q = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+      if (main) {
+        document.getElementById("quote-text").textContent = `"${q.text}"`;
+        document.getElementById("quote-author").textContent = `— ${q.author}`;
+      } else {
+        document.getElementById("extra-quote").textContent = `"${q.text}" — ${q.author}`;
+      }
+    }
+
+    // --- Reflection logs ---
+
+    function loadReflections() {
+      return loadFromStorage(STORAGE_KEYS.reflections, []);
+    }
+
+    function saveReflections(reflections) {
+      saveToStorage(STORAGE_KEYS.reflections, reflections);
+    }
+
+    function renderReflectionsMeta() {
+      const reflections = loadReflections();
+      document.getElementById("reflection-count").textContent = reflections.length;
+
+      const badgesContainer = document.getElementById("reflection-badges");
+      badgesContainer.innerHTML = "";
+
+      if (reflections.length >= 1) {
+        const b1 = document.createElement("span");
+        b1.className = "streak-badge";
+        b1.textContent = "Showed up";
+        badgesContainer.appendChild(b1);
+      }
+      if (reflections.length >= 5) {
+        const b2 = document.createElement("span");
+        b2.className = "streak-badge";
+        b2.textContent = "Consistent";
+        badgesContainer.appendChild(b2);
+      }
+      if (reflections.length >= 10) {
+        const b3 = document.createElement("span");
+        b3.className = "streak-badge";
+        b3.textContent = "Committed";
+        badgesContainer.appendChild(b3);
+      }
+    }
+
+    function addReflection(text) {
+      const reflections = loadReflections();
+      reflections.push({
+        text,
+        createdAt: new Date().toISOString()
+      });
+      saveReflections(reflections);
+      renderReflectionsMeta();
+
+      // update last check‑in
+      saveToStorage(STORAGE_KEYS.lastCheckin, new Date().toISOString());
+      updateStats();
+    }
+
+    function clearReflections() {
+      saveReflections([]);
+      renderReflectionsMeta();
+    }
+
+    // --- Intent buttons ---
+
+    function setupIntentButtons() {
+      const buttons = document.querySelectorAll("[data-intent]");
+      const label = document.getElementById("current-intent");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const intent = btn.getAttribute("data-intent");
+          label.textContent = intent;
+        });
+      });
+    }
+
+    // --- Focus mode ---
+
+    function toggleFocusMode() {
+      focusMode = !focusMode;
+      const body = document.body;
+      const focusBtn = document.getElementById("focus-btn");
+
+      if (focusMode) {
+        body.style.background = "radial-gradient(circle at top, #000000 0, #02030a 55%, #000000 100%)";
+        focusBtn.textContent = "Exit focus mode";
+        focusBtn.prepend(createIcon("☾"));
+      } else {
+        body.style.background =
+          "radial-gradient(circle at top, #1b2a4a 0, #050816 55%, #02030a 100%)";
+        focusBtn.textContent = "Focus mode";
+        focusBtn.prepend(createIcon("☾"));
+      }
+    }
+
+    function createIcon(char) {
+      const span = document.createElement("span");
+      span.className = "btn-icon";
+      span.textContent = char;
+      return span;
+    }
+
+    // --- Day label ---
+
+    function updateDayLabel() {
+      const today = new Date();
+      const start = new Date(today.getFullYear(), 0, 1);
+      const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+      document.getElementById("day-label").textContent = `Orbit Day ${diff}`;
+    }
+
+    // --- Init ---
+
+    function init() {
+      updateDayLabel();
+      generateDailyDeck();
+      setRandomQuote(true);
+      setRandomQuote(false);
+      renderReflectionsMeta();
+
+      document.getElementById("shuffle-btn").addEventListener("click", () => {
+        generateDailyDeck();
+      });
+
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        const today = todayDateString();
+        const stored = loadFromStorage(STORAGE_KEYS.activities, {});
+        stored[today] = {};
+        saveToStorage(STORAGE_KEYS.activities, stored);
+        generateDailyDeck();
+      });
+
+      document.getElementById("focus-btn").addEventListener("click", toggleFocusMode);
+
+      document.getElementById("save-reflection-btn").addEventListener("click", () => {
+        const input = document.getElementById("reflection-input");
+        const text = input.value.trim();
+        if (!text) return;
+        addReflection(text);
+        input.value = "";
+      });
+
+      document.getElementById("clear-reflection-btn").addEventListener("click", () => {
+        clearReflections();
+      });
+
+      document.getElementById("new-quote-btn").addEventListener("click", () => {
+        setRandomQuote(false);
+      });
+
+      setupIntentButtons();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
